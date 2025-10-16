@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { useAuth } from '../contexts/AuthContext'
 import { Shield, Users, Heart } from 'lucide-react'
+import GradualBlur from './GradualBlur'
 
 const Hero = () => {
   const { login, authenticated, user, isLoading } = useAuth()
@@ -127,6 +128,18 @@ const Hero = () => {
           )}
         </motion.div>
       </div>
+      
+      {/* GradualBlur at bottom */}
+      <GradualBlur
+        target="parent"
+        position="bottom"
+        height="6rem"
+        strength={2}
+        divCount={5}
+        curve="bezier"
+        exponential={true}
+        opacity={1}
+      />
     </section>
   )
 }

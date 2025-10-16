@@ -1,5 +1,8 @@
 import { motion } from 'framer-motion'
-import { Heart, Eye, Users, Lightbulb, Target, Globe } from 'lucide-react'
+import { Heart, Eye, Users, Lightbulb, Target, Globe, Network, Gavel, Settings } from 'lucide-react'
+import MagnetLines from '../components/MagnetLines'
+import GradualBlur from '../components/GradualBlur'
+import ScrollStack, { ScrollStackItem } from '../components/ScrollStack'
 
 const Conoce = () => {
   const values = [
@@ -40,79 +43,99 @@ const Conoce = () => {
       {/* Hero Section */}
       <section className="py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-center mb-16"
-          >
-            <h1 className="text-4xl md:text-6xl font-jura font-bold text-slate-800 mb-6">
-              Conoce Más sobre <span className="text-gradient">SOMOS</span>
-            </h1>
-            <p className="text-xl text-slate-600 max-w-4xl mx-auto">
-              Somos un movimiento político innovador que combina la participación ciudadana tradicional con las tecnologías más avanzadas para crear un sistema democrático más transparente, eficiente y justo.
-            </p>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Three Blocks Section */}
-      <section className="py-20 bg-gradient-to-b from-slate-50/50 to-transparent">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {/* Bloque 1 - ¿Qué es SOMOS? */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            {/* Text Content - Left Side */}
             <motion.div
               initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              viewport={{ once: true }}
-              className="glass-card glass-card-hover rounded-3xl p-8"
-            >
-              <h2 className="text-2xl font-jura font-bold text-slate-800 mb-4">
-                ¿Qué es SOMOS?
-              </h2>
-              <p className="text-slate-600">
-                Una red ciudadana, sin partidos ni jerarquías, que se organiza para proponer y construir desde lo local.
-              </p>
-            </motion.div>
-
-            {/* Bloque 2 - ¿Qué hacemos? */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
-              viewport={{ once: true }}
-              className="glass-card glass-card-hover rounded-3xl p-8"
+              className="text-center lg:text-left"
             >
-              <h2 className="text-2xl font-jura font-bold text-slate-800 mb-4">
-                ¿Qué hacemos?
-              </h2>
-              <p className="text-slate-600">
-                Escuchamos a la comunidad, deliberamos con evidencia, y proponemos soluciones con indicadores y metas.
+              <h1 className="text-4xl md:text-6xl font-bold text-slate-800 mb-6" style={{ fontFamily: 'Montserrat, sans-serif' }}>
+                Conoce Más sobre <span className="text-gradient">SOMOS</span>
+              </h1>
+              <p className="text-xl text-slate-600 max-w-2xl mx-auto lg:mx-0">
+                Somos un movimiento político innovador que combina la participación ciudadana tradicional con las tecnologías más avanzadas para crear un sistema democrático más transparente, eficiente y justo.
               </p>
             </motion.div>
-
-            {/* Bloque 3 - ¿Cómo funcionamos? */}
+            
+            {/* MagnetLines Component - Right Side */}
             <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-              viewport={{ once: true }}
-              className="glass-card glass-card-hover rounded-3xl p-8"
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 1, delay: 0.4 }}
+              className="flex justify-center lg:justify-end"
             >
-              <h2 className="text-2xl font-jura font-bold text-slate-800 mb-4">
-                ¿Cómo funcionamos?
-              </h2>
-              <p className="text-slate-600">
-                Con nodos locales y digitales, reglas claras, transparencia radical y herramientas digitales accesibles.
-              </p>
+              <MagnetLines
+                rows={9}
+                columns={9}
+                containerSize="50vmin"
+                lineColor="#006847"
+                lineWidth="0.8vmin"
+                lineHeight="5vmin"
+                baseAngle={0}
+                style={{ margin: "2rem auto" }}
+              />
             </motion.div>
           </div>
         </div>
       </section>
 
+      {/* ScrollStack Section */}
+      <section className="pt-16 pb-10 md:pt-20 md:pb-12 bg-gradient-to-b from-slate-50/50 to-transparent">
+        <div className="max-w-7xl mx-auto">
+          <ScrollStack
+            useWindowScroll={true}
+            itemDistance={100}
+            itemScale={0.03}
+            itemStackDistance={30}
+            stackPosition="25%"
+            scaleEndPosition="10%"
+            baseScale={0.85}
+            rotationAmount={0}
+            blurAmount={0.5}
+          >
+            <ScrollStackItem>
+              <div className="flex items-center mb-4">
+                <Network className="h-8 w-8 text-mexican-green mr-4" />
+                <h2 className="text-2xl font-bold text-slate-800" style={{ fontFamily: 'Montserrat, sans-serif' }}>
+                  ¿Qué es SOMOS?
+                </h2>
+              </div>
+              <p className="text-slate-600 leading-relaxed">
+                Una red ciudadana, sin partidos ni jerarquías, que se organiza para proponer y construir desde lo local.
+              </p>
+            </ScrollStackItem>
+
+            <ScrollStackItem>
+              <div className="flex items-center mb-4">
+                <Gavel className="h-8 w-8 text-mexican-green mr-4" />
+                <h2 className="text-2xl font-bold text-slate-800" style={{ fontFamily: 'Montserrat, sans-serif' }}>
+                  ¿Qué hacemos?
+                </h2>
+              </div>
+              <p className="text-slate-600 leading-relaxed">
+                Escuchamos a la comunidad, deliberamos con evidencia, y proponemos soluciones con indicadores y metas.
+              </p>
+            </ScrollStackItem>
+
+            <ScrollStackItem>
+              <div className="flex items-center mb-4">
+                <Settings className="h-8 w-8 text-mexican-green mr-4" />
+                <h2 className="text-2xl font-bold text-slate-800" style={{ fontFamily: 'Montserrat, sans-serif' }}>
+                  ¿Cómo funcionamos?
+                </h2>
+              </div>
+              <p className="text-slate-600 leading-relaxed">
+                Con nodos locales y digitales, reglas claras, transparencia radical y herramientas digitales accesibles.
+              </p>
+            </ScrollStackItem>
+          </ScrollStack>
+        </div>
+      </section>
+
       {/* Values Section */}
-      <section className="py-20">
+      <section className="pt-10 pb-20 md:pt-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -179,6 +202,18 @@ const Conoce = () => {
           </motion.div>
         </div>
       </section>
+      
+      {/* GradualBlur at bottom of page */}
+      <GradualBlur
+        target="page"
+        position="bottom"
+        height="6rem"
+        strength={2}
+        divCount={5}
+        curve="bezier"
+        exponential={true}
+        opacity={1}
+      />
     </div>
   )
 }

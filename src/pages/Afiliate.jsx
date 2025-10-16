@@ -5,6 +5,8 @@ import { CheckCircle, Shield, User, Phone, Mail } from 'lucide-react'
 import { storeAffiliation } from '../lib/canister'
 import { mintInsignia } from '../lib/celo'
 import InsigniaCard from '../components/InsigniaCard'
+import Squares from '../components/Squares'
+import GradualBlur from '../components/GradualBlur'
 
 const Afiliate = () => {
   const { authenticated, user } = useAuth()
@@ -84,9 +86,29 @@ const Afiliate = () => {
   }
 
   return (
-    <div className="pt-16 min-h-screen">
+    <div className="pt-16 min-h-screen relative">
+      {/* Squares Background */}
+      <div style={{ 
+        width: '100%', 
+        height: '100vh', 
+        position: 'fixed', 
+        top: 0, 
+        left: 0, 
+        zIndex: 1,
+        backgroundColor: '#ffffff',
+        pointerEvents: 'auto'
+      }}>
+        <Squares 
+          speed={0.5} 
+          squareSize={40}
+          direction='diagonal'
+          borderColor='rgba(34, 197, 94, 0.3)'
+          hoverFillColor='rgba(22, 163, 74, 0.6)'
+        />
+      </div>
+
       {/* Hero Section */}
-      <section className="py-20">
+      <section className="py-20 relative z-10 pointer-events-none">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -104,7 +126,7 @@ const Afiliate = () => {
         </div>
       </section>
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 relative z-10 pointer-events-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           {/* Form Section */}
           <motion.div
@@ -242,7 +264,7 @@ const Afiliate = () => {
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4"
+            className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 pointer-events-auto"
             onClick={() => setShowSuccess(false)}
           >
             <motion.div
@@ -288,6 +310,18 @@ const Afiliate = () => {
           </motion.div>
         )}
       </div>
+      
+      {/* GradualBlur at bottom */}
+      <GradualBlur
+        target="parent"
+        position="bottom"
+        height="6rem"
+        strength={2}
+        divCount={5}
+        curve="bezier"
+        exponential={true}
+        opacity={1}
+      />
     </div>
   )
 }

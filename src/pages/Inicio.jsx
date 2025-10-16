@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import Hero from '../components/Hero'
 import { Target, Users, Zap, Shield } from 'lucide-react'
+import GradualBlur from '../components/GradualBlur'
 
 const Inicio = () => {
   const features = [
@@ -40,7 +41,7 @@ const Inicio = () => {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <h2 className="text-3xl md:text-4xl font-jura font-bold text-slate-800 mb-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-800 mb-4" style={{ fontFamily: 'Montserrat, sans-serif' }}>
               ¿Por qué elegir SOMOS?
             </h2>
             <p className="text-xl text-slate-600 max-w-3xl mx-auto">
@@ -59,7 +60,7 @@ const Inicio = () => {
                 className="glass-card glass-card-hover rounded-2xl p-6 text-center"
               >
                 <feature.icon className="h-12 w-12 text-mexican-green mx-auto mb-4" />
-                <h3 className="text-xl font-jura font-semibold text-slate-800 mb-3">
+                <h3 className="text-xl font-semibold text-slate-800 mb-3" style={{ fontFamily: 'Montserrat, sans-serif' }}>
                   {feature.title}
                 </h3>
                 <p className="text-slate-600">
@@ -81,7 +82,7 @@ const Inicio = () => {
             viewport={{ once: true }}
             className="glass-card glass-card-hover rounded-3xl p-12"
           >
-            <h2 className="text-3xl md:text-4xl font-jura font-bold text-slate-800 mb-6">
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-800 mb-6" style={{ fontFamily: 'Montserrat, sans-serif' }}>
               ¿Listo para ser parte del cambio?
             </h2>
             <p className="text-xl text-slate-600 mb-8">
@@ -98,6 +99,18 @@ const Inicio = () => {
           </motion.div>
         </div>
       </section>
+      
+      {/* GradualBlur at bottom of page */}
+      <GradualBlur
+        target="page"
+        position="bottom"
+        height="6rem"
+        strength={2}
+        divCount={5}
+        curve="bezier"
+        exponential={true}
+        opacity={1}
+      />
     </div>
   )
 }
